@@ -66,7 +66,9 @@ div.prepend(btnRem)
     btnMod.textContent = "✎"
     btnMod.className = "btn-outline ml-0 bg-[#F5B942] text-white w-11 px-0 hover:bg-[#F5B942]/90"
     btnMod.addEventListener("click", (e) => {
-      popUpMod(monst);
+      const form=document.querySelector("#creature-form")
+      fillForm(form,monst)
+      creerOneCard('modify')
       creerCards(creatures);
     });
 div.prepend(btnMod)
@@ -243,7 +245,7 @@ function filtreType() {
 // (voir le tableau du brief). Affichez le message d'erreur sous le
 // champ, et n'ajoutez jamais une créature invalide.
 // -------------------------------------------------------------
-export function creerOneCard() {
+export function creerOneCard(option='create') {
   const form = document.querySelector("#creature-form");
 
   form.addEventListener("submit",async (event) => {
@@ -264,7 +266,9 @@ export function creerOneCard() {
       descMonster,
       effMonster
     } = form.elements;
-
+    if(option==='modify'){
+      id.readOnly = true;
+    }
     let isValid = true;
 
     if (!idIsValid(id.value)) {
@@ -322,8 +326,8 @@ export function creerOneCard() {
       isValid = false;
     }
 
-
-    if (isValid) {
+    
+    if (isValid && option==='create') {
       const newMonster = {
         id: formatToNumero(id.value),
         name: name.value.trim(),
@@ -346,10 +350,33 @@ export function creerOneCard() {
       alert("Créature ajoutée avec succès !");
       console.log("Nouvelle créature :", newMonster);
     }
+    if (isValid && option==='modify'){
+      const newMonster = {
+        name: name.value.trim(),
+        type: type.value,
+        monsterType: monstertype.value,
+        race: race.value.trim(),
+        stats: {
+          atk: Number(atkMonster.value),
+          def: Number(defMonster.value), level: Number(lvlMonster.value)
+        },
+        image: imgMonster.value.trim(),
+        description: descMonster.value.trim(),
+        effect: effMonster.value.trim() || null
+      };
+      await request('PUT',`/${formatToNumero(id.value)}`,newMonster)
+      createMessage("... Waiting for Data ...")
+      creerCards(await fetchData())
+      form.reset();
+      clearError();
+      alert("Créature Modifier avec succès !");
+      console.log("Update créature :", newMonster);
+    }
   });
 
 }
 export function fillForm(form,monst){
+  form.elements.id.value = formatNumero(monst.id)
   form.elements.name.value = monst.name
   form.elements.type.value = monst.type
   form.elements.monstertype.value = monst.monsterType

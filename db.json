@@ -16,7 +16,6 @@
       "effect": "Win the Duel if you have Exodia's head, left leg, right leg, left arm, and right arm in your hand."
     },
     {
-      "id": 2,
       "name": "Darkest Sorcerer of Dark Magic",
       "type": "DARK",
       "monsterType": "Effect",
@@ -24,11 +23,12 @@
       "stats": {
         "atk": 4000,
         "def": 3200,
-        "level": 12
+        "level": 10
       },
       "image": "https://images.ygoprodeck.com/images/cards/41721210.jpg",
       "description": "A fan-made sorcerer with powerful magical abilities.",
-      "effect": "Fan-made card: its pictured effect can negate an opponent's card activation."
+      "effect": "Fan-made card: its pictured effect can negate an opponent's card activation.",
+      "id": 2
     },
     {
       "id": 3,
