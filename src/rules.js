@@ -41,6 +41,3 @@ export async function searchFilterSortApi(obj){
      return await response.json()
 }
 
-export async function removeMons(monstId){
-  await request('DELETE',`/${monstId}`)
-}

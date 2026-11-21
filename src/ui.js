@@ -4,8 +4,8 @@
 // Les données viennent de data.js (la constante `creatures`).
 // Écrivez votre code ici, fonctionnalité par fonctionnalité.
 // Une carte GitHub Projects et au moins un commit par fonctionnalité.
-import { fetchData, request   } from "./services/api.js"
-import { removeMons } from "./rules.js";
+import { fetchData, request ,removeMons  } from "./services/api.js"
+
 const typesCard={
   DARK:"./images/DARK.svg",
   LIGHT:"./images/LIGHT.svg",
@@ -352,6 +352,7 @@ export function creerOneCard(option='create') {
     }
     if (isValid && option==='modify'){
       const newMonster = {
+        id: formatToNumero(id.value),
         name: name.value.trim(),
         type: type.value,
         monsterType: monstertype.value,
@@ -377,6 +378,7 @@ export function creerOneCard(option='create') {
 }
 export function fillForm(form,monst){
   form.elements.id.value = formatNumero(monst.id)
+  form.elements.id.readOnly = true;
   form.elements.name.value = monst.name
   form.elements.type.value = monst.type
   form.elements.monstertype.value = monst.monsterType

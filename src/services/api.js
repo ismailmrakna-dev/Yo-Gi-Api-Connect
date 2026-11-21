@@ -23,5 +23,8 @@ export async function fetchData() {
     }
     return await response.json();
 }
+export async function removeMons(monstId){
+  await request('DELETE',`/${monstId}`)
+}
 
 
